@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""portcheck — concurrent TCP port scanner with best-effort banner grabbing.
+"""portcheck, concurrent TCP port scanner with best-effort banner grabbing.
 
 For scanning hosts you own or are authorised to test (your lab, localhost,
 your servers). Usage:
@@ -20,7 +20,7 @@ def probe(host, port, timeout):
                 data = sock.recv(1024)
                 result["banner"] = data.decode("utf-8", errors="replace").strip().splitlines()[0][:80] if data else ""
             except (socket.timeout, OSError):
-                pass  # open port, no banner — normal for many services
+                pass  # open port, no banner, normal for many services
     except OSError:
         pass
     return result
